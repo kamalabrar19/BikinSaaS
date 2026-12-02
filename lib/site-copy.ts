@@ -24,6 +24,8 @@ export interface SiteCopy {
     services: string;
     process: string;
     work: string;
+    workflow: string;
+    socialPackages: string;
     team: string;
     pricing: string;
     contact: string;
@@ -81,6 +83,8 @@ const id: SiteCopy = {
     services: "Layanan",
     process: "Proses",
     work: "Portofolio",
+    workflow: "Alur kerja",
+    socialPackages: "Paket Sosial",
     team: "Tim",
     pricing: "Harga",
     contact: "Kontak",
@@ -234,6 +238,8 @@ const en: SiteCopy = {
     services: "Services",
     process: "Process",
     work: "Portfolio",
+    workflow: "Workflow",
+    socialPackages: "Social packages",
     team: "Team",
     pricing: "Pricing",
     contact: "Contact",

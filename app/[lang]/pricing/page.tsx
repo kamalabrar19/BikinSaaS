@@ -141,6 +141,21 @@ export default async function PricingPage({ params }: { params: Promise<{ lang: 
       </Panel>
 
       <Panel id="plans" kicker="/ 01 — PACKAGES" className="panel-auto">
+        <div className="pricing-social-link">
+          <div>
+            <p className="eyebrow">/ SOCIAL MEDIA</p>
+            <h2>{lang === "id" ? "Paket pengelolaan media sosial" : "Social media management packages"}</h2>
+            <p>
+              {lang === "id"
+                ? "Lihat paket konten bulanan untuk mengembangkan kehadiran dan engagement brand Anda."
+                : "Explore monthly content packages to grow your brand presence and engagement."}
+            </p>
+          </div>
+          <Link className="button button-ghost" href={`${home}/pricing/social-media`}>
+            <ShortLabel full={copy.nav.socialPackages} short={copy.common.more} />
+            <ArrowRight size={16} />
+          </Link>
+        </div>
         <PricingExplorer
           locale={lang}
           labels={{

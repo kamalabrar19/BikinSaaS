@@ -68,13 +68,18 @@ export function SiteHeader({
     { href: `${home}/portfolio`, label: nav.work },
     { href: `${home}/team`, label: nav.team },
     { href: `${home}/pricing`, label: nav.pricing },
+    { href: `${home}/pricing/social-media`, label: nav.socialPackages },
+    { href: `${home}/workflow`, label: nav.workflow },
     { href: `${home}/contact`, label: nav.contact },
   ];
 
   const other: Locale = locale === "id" ? "en" : "id";
   const switchHref = pathname.replace(/^\/(id|en)(?=\/|$)/, `/${other}`);
 
-  const isActive = (link: NavLink) => !link.hash && pathname.startsWith(link.href);
+  const activeHref = links
+    .filter((link) => !link.hash && (pathname === link.href || pathname.startsWith(`${link.href}/`)))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (link: NavLink) => !link.hash && link.href === activeHref;
 
   const onNavigate = (event: MouseEvent<HTMLAnchorElement>, link: NavLink) => {
     const onThisPage = link.hash !== undefined && pathname === home;
